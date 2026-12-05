@@ -40,12 +40,23 @@ def search_homework():
     print("Тапсырма табылмады!")
 
 
+def show_stats():
+    total = len(homeworks)
+    if total == 0:
+        print("Статистика шығару үшін тапсырмалар жоқ!")
+        return
+    completed = sum(1 for h in homeworks if h.status == "Орындалған")
+    percent = (completed / total) * 100
+    print(f"Барлық тапсырма: {total} | Орындалған: {completed} ({percent:.1f}%)")
+
+
 def menu():
     while True:
         print("\n===== ҮЙ ТАПСЫРМАЛАРЫН БАҚЫЛАУ ЖҮЙЕСІ =====")
         print("1. Тапсырма қосу")
         print("2. Барлық тапсырмаларды көрсету")
         print("3. ID бойынша іздеу")
+        print("4. Орындалу статистикасы")
         print("0. Шығу")
 
         choice = input("Таңдауыңызды енгізіңіз: ")
@@ -56,6 +67,8 @@ def menu():
             show_homeworks()
         elif choice == "3":
             search_homework()
+        elif choice == "4":
+            show_stats()
         elif choice == "0":
             print("Бағдарлама аяқталды.")
             break
